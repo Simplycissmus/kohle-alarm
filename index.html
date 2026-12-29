@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101736">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Kohle-Alarm! · Patric Aeberhard</title>
+  <meta name="description" content="A flying snowman, a Swiss village and an increasingly annoyed Coal King. Play the Christmas arcade game in your browser.">
+  <link rel="icon" href="./kohle/art/gob.webp">
+  <link rel="canonical" href="https://aeberhard.ai/kohle-alarm.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aeberhard.ai/kohle-alarm.html">
+  <meta property="og:title" content="Kohle-Alarm!">
+  <meta property="og:description" content="How fast can you dethrone the Coal King? A Swiss Christmas arcade game.">
+  <meta property="og:image" content="https://aeberhard.ai/kohle/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A snowman in flying goggles takes on the crowned Coal King over a snowy village.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./kohle/game.css">
+  <script type="module" src="./kohle/main.js"></script>
+</head>
+<body>
+  <div class="landscape" aria-hidden="true">
+    <div class="aurora"></div>
+    <div class="stars"></div>
+    <svg class="mountains" viewBox="0 0 1600 380" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ridge" x2="0" y2="1">
+          <stop stop-color="#9895cd"/><stop offset="1" stop-color="#47497e"/>
+        </linearGradient>
+        <linearGradient id="range" x2="0" y2="1">
+          <stop stop-color="#575886"/><stop offset=".8" stop-color="#252f60"/>
+        </linearGradient>
+        <path id="pine" d="M0 0l-6 14 3-1-7 12 5-2-8 13 6-2-10 14 14-3v7h6v-7l14 3-10-14 6 2-8-13 5 2-7-12 3 1Z"/>
+        <g id="woods">
+          <use href="#pine" transform="translate(8 3) scale(1.4)"/>
+          <use href="#pine" x="29" y="21"/><use href="#pine" x="49" y="12"/>
+          <use href="#pine" transform="translate(77 -19) scale(1.8)"/>
+          <use href="#pine" transform="translate(104 10) scale(1.35)"/>
+          <use href="#pine" x="122" y="21"/><use href="#pine" x="145" y="8"/>
+        </g>
+      </defs>
+      <path fill="url(#ridge)" d="M0 40 83 98l72-53 87 84 54-21 90 65 118-100 74 66 77-51 122 95 105-66 59 17 100-80 95 84 111-56 39 30 143-103 105 90 66-48v329H0Z"/>
+      <path fill="#ddd5e7" opacity=".7" d="M111 78l44-33 51 49-37-21-5 11-12-17Zm326 52 67-57 42 37-24-12 5 16-29-21-16 20-2-9Zm166-7 52-35 57 44-34-15-16 3-11-15Zm373-17 65-52 61 54-40-20 9 18-31-24-6 21-10-11Zm350-15 103-82 83 72-47-21 4 16-42-43-7 37-12-15Z"/>
+      <path fill="url(#range)" d="M0 87 151 167l42-27 90 51 99-29 194 86 168-77 68 32 62-8 91 40 129-78 121 63 102-96 47 21 111-61 55 29 70-55v322H0Z"/>
+      <g fill="#242958">
+        <use href="#woods" x="0" y="139"/><use href="#woods" x="133" y="175"/>
+        <use href="#woods" x="258" y="211"/><use href="#woods" x="402" y="237"/>
+        <use href="#woods" x="1110" y="225"/><use href="#woods" x="1256" y="197"/>
+        <use href="#woods" x="1384" y="171"/><use href="#woods" x="1500" y="135"/>
+        <path d="M0 175Q800 433 1600 167V380H0Z"/>
+      </g>
+    </svg>
+    <div class="village"></div>
+    <div class="snow"></div>
+  </div>
+  <header>
+    <a id="story" href="https://aeberhard.ai/stube.html#kohle">
+      <svg viewBox="0 0 24 24"><path d="M10 5l-7 7 7 7M3 12h18"/></svg>
+      <span data-t="story">Christmas room</span>
+    </a>
+    <button id="pause" hidden>
+      <svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+      <span data-t="pause">Pause</span>
+    </button>
+    <div class="tools">
+      <a id="language" href="?lang=de" lang="de" hreflang="de">DE</a>
+      <button id="sound" aria-label="Sound" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="loud" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg>
+      </button>
+      <button id="full" aria-label="Fullscreen" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <div id="lobby">
+      <section class="copy">
+        <h1><span>Kohle-</span><span>Alarm!</span></h1>
+        <p class="hook" data-t="hook">The Coal King has an army. You have a snowman.</p>
+        <div class="starts">
+          <button class="primary" id="start"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg><span data-t="start">Play</span></button>
+          <button class="royal" id="duel"><svg viewBox="0 0 24 24"><path d="M4 16 2 6l6 5 4-8 4 8 6-5-2 10H4Zm1 4h14"/></svg><span data-t="duel">Royal duel</span></button>
+        </div>
+        <p id="best"></p>
+        <p class="guide" id="guide" data-t="guide">Drag, move your mouse or use the arrow keys. Snowballs fire automatically.</p>
+        <p class="guide" id="padhelp" hidden data-t="pad">Stick or D-pad to move · A to play · X to duel · Menu to pause</p>
+        <p id="notice" role="status"></p>
+      </section>
+      <div class="cast" aria-hidden="true">
+        <div class="moon"></div>
+        <svg viewBox="0 0 500 460">
+          <defs>
+            <linearGradient id="ice"><stop stop-color="#b5efff" stop-opacity="0"/><stop offset=".85" stop-color="#defaff"/></linearGradient>
+          </defs>
+          <path d="M42 429Q204 429 271 330Q247 440 42 429" fill="url(#ice)" opacity=".86"/>
+          <path d="M13 454Q241 460 287 326" fill="none" stroke="url(#ice)" opacity=".55" stroke-width="3"/>
+          <path d="M49 372Q146 396 211 358M88 441Q227 428 250 402" stroke="url(#ice)" stroke-width="2" fill="none"/>
+          <g fill="#fff8c5"><path id="glint" d="M41 145q0 15-11 15 11 0 11 16 0-16 11-16-11 0-11-15"/>
+            <use href="#glint" x="391" y="-119"/><use href="#glint" x="12" y="149"/><use href="#glint" x="350" y="185"/>
+          </g>
+        </svg>
+        <img class="king" src="./kohle/art/boss-gold.webp" alt="">
+        <img class="fiend" src="./kohle/art/gob.webp" alt="">
+        <img class="bat" src="./kohle/art/gob-fly.webp" alt="">
+        <img class="snowman" src="./kohle/art/hero.webp" alt="">
+        <img class="ball one" src="./kohle/art/snowball.webp" alt="">
+        <img class="ball two" src="./kohle/art/snowball.webp" alt="">
+        <img class="ball three" src="./kohle/art/snowball.webp" alt="">
+      </div>
+    </div>
+    <div id="arena" hidden>
+      <canvas id="game" width="400" height="640" tabindex="-1" aria-label="Kohle-Alarm!" aria-describedby="guide"></canvas>
+      <div class="overlay" hidden>
+        <p class="eyebrow" id="sub"></p>
+        <h2 id="verdict"></h2>
+        <p id="detail"></p>
+        <button class="primary" id="again"></button>
+        <button class="ghost" id="share" hidden></button>
+        <input id="invite" readonly hidden aria-label="Challenge URL">
+        <button class="ghost" id="home" data-t="home">Main menu</button>
+      </div>
+    </div>
+    <p id="status" class="sr-only" role="status"></p>
+  </main>
+  <footer>
+    <a href="https://github.com/Simplycissmus/kohle-alarm" data-t="source">Source on GitHub</a>
+    <span data-t="credit">A game by Patric Aeberhard</span>
+  </footer>
+  <noscript>JavaScript is required to play.</noscript>
+</body>
+</html>
